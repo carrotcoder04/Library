@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Network.Extensions
 {
@@ -28,11 +27,10 @@ namespace Network.Extensions
             where T : unmanaged, Enum
         {
             var header = new Header<T>(tag);
-            var enumerable = values as string[] ?? values.ToArray();
-            header.Length += enumerable.ByteSize();
+            header.Length += values.ByteSize();
             var writer = new Writer(header.ByteSize() + header.Length);
             writer.Write(header);
-            writer.WriteArray(enumerable);
+            writer.WriteArray(values);
             sender.Send(writer);
         }
         public static void Send<T,V>(this ISender<T> sender,T tag,V value) 
@@ -51,11 +49,10 @@ namespace Network.Extensions
             where V : unmanaged
         {
             var header = new Header<T>(tag);
-            var enumerable = values as V[] ?? values.ToArray();
-            header.Length += enumerable.ByteSize();
+            header.Length += values.ByteSize();
             var writer = new Writer(header.ByteSize() + header.Length);
             writer.Write(header);
-            writer.WriteArray(enumerable);
+            writer.WriteArray(values);
             sender.Send(writer);
         }
 
