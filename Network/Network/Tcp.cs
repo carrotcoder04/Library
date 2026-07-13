@@ -85,7 +85,7 @@ namespace Network
             cts?.Cancel();
         }
 
-        protected virtual void OnReconected()
+        protected virtual void OnReconnected()
         {
         }
 
@@ -103,7 +103,7 @@ namespace Network
                 {
                     readTask = Task.Run(ReadLoop, cts.Token);
                 }
-                OnReconected();
+                OnReconnected();
             }
             else
             {
